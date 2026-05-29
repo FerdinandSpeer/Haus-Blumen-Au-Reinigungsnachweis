@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Reinigungsnachweis Haus Blumenau</title>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <main class="container">
+    <section class="card" aria-labelledby="pageTitle">
+      <div class="header">
+        <div class="brand-mark" aria-hidden="true">HB</div>
+        <div>
+          <p class="eyebrow">Haus Blumenau</p>
+          <h1 id="pageTitle">Reinigungsnachweis</h1>
+        </div>
+      </div>
+
+      <form id="cleaningForm">
+
+        <div class="form-group">
+          <label for="name">Name der Reinigungskraft <span aria-hidden="true">*</span></label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Name eingeben"
+            autocomplete="name"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="objekt">Wohneinheit <span aria-hidden="true">*</span></label>
+          <div class="select-wrap">
+            <select id="objekt" name="objekt" required>
+            <option value="">Bitte auswählen</option>
+            <option value="Wohneinheit 1">Wohneinheit 1</option>
+            <option value="Wohneinheit 2">Wohneinheit 2</option>
+            <option value="Gesamte Wohneinheit">Gesamte Wohneinheit</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row time-row">
+          <div class="form-group">
+            <label for="beginn">Beginn <span aria-hidden="true">*</span></label>
+            <input
+              type="time"
+              id="beginn"
+              name="beginn"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="ende">Ende <span aria-hidden="true">*</span></label>
+            <input
+              type="time"
+              id="ende"
+              name="ende"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="pin">Reinigungscode <span aria-hidden="true">*</span></label>
+          <input
+            type="password"
+            id="pin"
+            name="pin"
+            placeholder="Code"
+            autocomplete="one-time-code"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="bemerkung">Beobachtungen, Schäden oder Hinweise</label>
+          <textarea
+            id="bemerkung"
+            name="bemerkung"
+            rows="5"
+            placeholder="Optional: z. B. Schaden, fehlende Gegenstände, besondere Vorkommnisse"
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="fotos">Fotos anhängen</label>
+          <label class="file-drop" for="fotos">
+            <span class="file-icon" aria-hidden="true">+</span>
+            <span>
+              <strong>Fotos auswählen oder aufnehmen</strong>
+              <small>Bis zu 5 Bilder, maximal 5 MB pro Foto</small>
+            </span>
+          </label>
+          <input
+            type="file"
+            id="fotos"
+            name="fotos"
+            accept="image/*"
+            multiple
+          />
+          <ul id="photoList" class="photo-list" aria-live="polite"></ul>
+        </div>
+
+        <button type="submit" id="submitButton">
+          Reinigung bestätigen und senden
+        </button>
+
+        <p id="statusMessage" class="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
