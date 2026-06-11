@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
 
@@ -23,7 +23,11 @@
         </div>
         <div>
           <p class="eyebrow">Haus Blumenau</p>
-          <h1 id="pageTitle">Reinigungsnachweis</h1>
+          <h1 id="pageTitle" data-i18n="pageTitle">Reinigungsnachweis</h1>
+        </div>
+        <div class="lang-toggle" role="group" aria-label="Sprache / Language">
+          <button class="lang-btn" data-lang="de" type="button">DE</button>
+          <button class="lang-btn" data-lang="en" type="button">EN</button>
         </div>
       </div>
 
@@ -31,42 +35,42 @@
         <form id="cleaningForm">
 
           <div class="form-section">
-            <p class="section-label">Reinigungskraft</p>
+            <p class="section-label" data-i18n="sectionCleaner">Reinigungskraft</p>
 
             <div class="form-group">
-              <label for="name">Name der Reinigungskraft <span class="req" aria-hidden="true">*</span></label>
+              <label for="name"><span data-i18n="labelName">Name der Reinigungskraft</span> <span class="req" aria-hidden="true">*</span></label>
               <div class="input-wrap">
                 <svg class="input-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none">
                   <circle cx="10" cy="7" r="3" stroke="currentColor" stroke-width="1.5"/>
                   <path d="M3.5 17c0-3 2.9-5.5 6.5-5.5s6.5 2.5 6.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
                 </svg>
-                <input type="text" id="name" name="name" placeholder="Name eingeben" autocomplete="name" required />
+                <input type="text" id="name" name="name" data-i18n-placeholder="placeholderName" placeholder="Name eingeben" autocomplete="name" required />
               </div>
             </div>
 
             <div class="form-group">
-              <label for="objekt">Wohneinheit <span class="req" aria-hidden="true">*</span></label>
+              <label for="objekt"><span data-i18n="labelApartment">Wohneinheit</span> <span class="req" aria-hidden="true">*</span></label>
               <div class="select-wrap">
                 <svg class="input-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none">
                   <path d="M2.5 8.5l7.5-6 7.5 6V17a1 1 0 01-1 1H3.5a1 1 0 01-1-1V8.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
                   <path d="M7.5 18v-5.5h5V18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
                 <select id="objekt" name="objekt" required>
-                  <option value="">Bitte auswählen</option>
-                  <option value="Wohneinheit 1">Wohneinheit 1</option>
-                  <option value="Wohneinheit 2">Wohneinheit 2</option>
-                  <option value="Gesamte Wohneinheit">Gesamte Wohneinheit</option>
+                  <option value="" data-i18n="optionSelect">Bitte auswählen</option>
+                  <option value="Wohneinheit 1" data-i18n="optionApt1">Wohneinheit 1</option>
+                  <option value="Wohneinheit 2" data-i18n="optionApt2">Wohneinheit 2</option>
+                  <option value="Gesamte Wohneinheit" data-i18n="optionAptAll">Gesamte Wohneinheit</option>
                 </select>
               </div>
             </div>
           </div>
 
           <div class="form-section">
-            <p class="section-label">Zeitraum</p>
+            <p class="section-label" data-i18n="sectionTime">Zeitraum</p>
 
             <div class="time-row">
-              <label for="beginn">Beginn <span class="req" aria-hidden="true">*</span></label>
-              <label for="ende">Ende <span class="req" aria-hidden="true">*</span></label>
+              <label for="beginn"><span data-i18n="labelStart">Beginn</span> <span class="req" aria-hidden="true">*</span></label>
+              <label for="ende"><span data-i18n="labelEnd">Ende</span> <span class="req" aria-hidden="true">*</span></label>
 
               <div class="input-wrap">
                 <svg class="input-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none">
@@ -76,7 +80,7 @@
                 <input type="time" id="beginn" name="beginn" required />
               </div>
 
-              <span class="time-sep" aria-hidden="true">bis</span>
+              <span class="time-sep" data-i18n="timeSep" aria-hidden="true">bis</span>
 
               <div class="input-wrap">
                 <svg class="input-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none">
@@ -89,30 +93,30 @@
           </div>
 
           <div class="form-section">
-            <p class="section-label">Zugangscode</p>
+            <p class="section-label" data-i18n="sectionCode">Zugangscode</p>
 
             <div class="form-group">
-              <label for="pin">Reinigungscode <span class="req" aria-hidden="true">*</span></label>
+              <label for="pin"><span data-i18n="labelCode">Reinigungscode</span> <span class="req" aria-hidden="true">*</span></label>
               <div class="input-wrap">
                 <svg class="input-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none">
                   <rect x="4" y="9.5" width="12" height="8" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
                   <path d="M7 9.5V7a3 3 0 016 0v2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
                 </svg>
-                <input type="password" id="pin" name="pin" placeholder="Code eingeben" autocomplete="one-time-code" required />
+                <input type="password" id="pin" name="pin" data-i18n-placeholder="placeholderCode" placeholder="Code eingeben" autocomplete="one-time-code" required />
               </div>
             </div>
           </div>
 
           <div class="form-section form-section--last">
-            <p class="section-label">Anmerkungen &amp; Fotos</p>
+            <p class="section-label" data-i18n="sectionNotes">Anmerkungen &amp; Fotos</p>
 
             <div class="form-group">
-              <label for="bemerkung">Beobachtungen, Schäden oder Hinweise</label>
-              <textarea id="bemerkung" name="bemerkung" rows="4" placeholder="Optional: z. B. Schaden, fehlende Gegenstände, besondere Vorkommnisse"></textarea>
+              <label for="bemerkung" data-i18n="labelNotes">Beobachtungen, Schäden oder Hinweise</label>
+              <textarea id="bemerkung" name="bemerkung" rows="4" data-i18n-placeholder="placeholderNotes" placeholder="Optional: z. B. Schaden, fehlende Gegenstände, besondere Vorkommnisse"></textarea>
             </div>
 
             <div class="form-group">
-              <label for="fotos">Fotos anhängen</label>
+              <label for="fotos" data-i18n="labelPhotos">Fotos anhängen</label>
               <label class="file-drop" for="fotos">
                 <span class="file-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" width="22" height="22">
@@ -121,8 +125,8 @@
                   </svg>
                 </span>
                 <span>
-                  <strong>Fotos auswählen oder aufnehmen</strong>
-                  <small>Bis zu 5 Bilder · max. 5 MB pro Foto</small>
+                  <strong data-i18n="photoDropTitle">Fotos auswählen oder aufnehmen</strong>
+                  <small data-i18n="photoDropSub">Bis zu 5 Bilder · max. 5 MB pro Foto</small>
                 </span>
               </label>
               <input type="file" id="fotos" name="fotos" accept="image/*" multiple />
@@ -134,7 +138,7 @@
             <svg class="btn-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none">
               <path d="M4 10.5l4.5 4.5 7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            Reinigung bestätigen und senden
+            <span data-i18n="submitBtn">Reinigung bestätigen und senden</span>
           </button>
 
           <p id="statusMessage" class="status" role="status" aria-live="polite"></p>

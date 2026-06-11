@@ -1,4 +1,4 @@
 const serverless = require("serverless-http");
 const app = require("../../server");
 
-exports.handler = serverless(app);
+exports.handler = serverless(app, { binary: true });

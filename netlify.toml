@@ -7,3 +7,14 @@
   from = "/api/*"
   to = "/.netlify/functions/api/:splat"
   status = 200
+
+# HTML nie cachen – CSS/JS mit Versionsnummer können lang gecacht werden
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"

@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "reinigungsformular",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["server.js"],
+      "port": 3000
+    },
+    {
+      "name": "CycleCoachAI",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "cd '/Users/ferdinandspeer/Code Projekte/CycleCoachAI' && npx expo start --web --port 8081"],
+      "port": 8081
+    }
+  ]
+}
