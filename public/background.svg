@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#2670a0"/>
+      <stop offset="40%"  stop-color="#5a9ec5"/>
+      <stop offset="100%" stop-color="#a8d4e8"/>
+    </linearGradient>
+    <linearGradient id="g-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#5a9ab8"/>
+      <stop offset="100%" stop-color="#3c7a96"/>
+    </linearGradient>
+    <linearGradient id="g-fg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#3a5260"/>
+      <stop offset="55%"  stop-color="#243844"/>
+      <stop offset="100%" stop-color="#0e1e26"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="1600" height="700" fill="url(#g-sky)"/>
+
+  <!-- Distant mountain range (atmospheric, lighter) -->
+  <path fill="url(#g-bg)" opacity="0.6" d="
+    M 0,700 L 0,455
+    L 110,432 L 230,410 L 340,390 L 425,404
+    L 505,374 L 568,388 L 628,355 L 688,340
+    L 748,352 L 816,320 L 872,334 L 940,314
+    L 1008,328 L 1084,348 L 1168,368
+    L 1270,392 L 1392,418 L 1520,440 L 1600,450
+    L 1600,700 Z
+  "/>
+
+  <!-- Main Watzmann massif — 3 peaks + Kinder ridge -->
+  <path fill="url(#g-fg)" d="
+    M 0,700 L 0,558
+    L 120,542 L 250,523 L 368,502 L 462,480
+    L 535,455 L 585,428 L 625,397 L 655,362
+    L 677,326 L 693,292 L 705,262 L 714,238
+    L 721,220 L 726,206 L 730,196 L 732,190
+    L 734,196 L 736,204 L 738,212 L 740,218
+    L 744,230 L 748,244 L 752,258
+    L 757,248 L 763,234 L 770,218 L 778,200
+    L 786,182 L 794,164 L 802,147 L 810,131
+    L 816,118 L 821,107 L 826,97  L 830,89
+    L 833,83  L 835,79  L 837,75
+    L 839,79  L 841,85  L 843,93  L 845,103
+    L 849,93  L 853,84  L 857,76  L 861,70
+    L 865,66  L 868,64
+    L 871,68  L 874,75  L 877,84  L 880,96
+    L 884,86  L 888,78  L 892,75
+    L 896,80  L 900,88  L 904,100
+    L 908,90  L 912,83  L 916,82
+    L 920,88  L 924,96  L 928,108 L 932,122
+    L 940,110 L 948,102 L 955,104 L 962,115
+    L 970,130 L 980,150 L 992,175
+    L 1006,200 L 1022,226 L 1040,252 L 1062,278
+    L 1088,304 L 1118,330 L 1152,355 L 1190,380
+    L 1233,404 L 1282,427 L 1336,449 L 1396,470
+    L 1462,489 L 1535,507 L 1600,520
+    L 1600,700 Z
+  "/>
+
+  <!-- Snow: Südspitze (x=868, y=64 — slightly higher) -->
+  <path fill="white" opacity="0.92" d="
+    M 868,64
+    L 860,78  L 856,88
+    L 863,92  L 868,82  L 873,92  L 880,88
+    L 876,76  L 871,68 Z
+  "/>
+
+  <!-- Snow: Mittelspitze (x=837, y=75) -->
+  <path fill="white" opacity="0.88" d="
+    M 837,75
+    L 830,89  L 827,98
+    L 834,102 L 837,93  L 840,93  L 847,100
+    L 843,93  L 839,79 Z
+  "/>
+
+  <!-- Snow: smaller right shoulder peaks -->
+  <path fill="white" opacity="0.68" d="
+    M 892,75
+    L 887,84  L 884,92
+    L 890,95  L 893,86  L 896,86  L 901,96
+    L 897,88  L 893,80 Z
+  "/>
+  <path fill="white" opacity="0.55" d="
+    M 916,82
+    L 912,91  L 909,100
+    L 914,102 L 917,93  L 920,94  L 924,103
+    L 921,96  L 918,88 Z
+  "/>
+
+  <!-- Snow: Hocheck (x=732, y=190 — lower left peak) -->
+  <path fill="white" opacity="0.5" d="
+    M 732,190
+    L 728,202 L 726,210
+    L 731,213 L 733,204 L 735,204 L 739,212
+    L 736,204 L 733,196 Z
+  "/>
+</svg>

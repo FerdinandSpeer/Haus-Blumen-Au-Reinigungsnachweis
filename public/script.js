@@ -1,4 +1,5 @@
 const form = document.getElementById("cleaningForm");
+let photoObjectURLs = [];
 const submitButton = document.getElementById("submitButton");
 const statusMessage = document.getElementById("statusMessage");
 const photoInput = document.getElementById("fotos");
@@ -141,11 +142,30 @@ function validatePhotos(files) {
 }
 
 function renderPhotoList(files) {
+  photoObjectURLs.forEach((url) => URL.revokeObjectURL(url));
+  photoObjectURLs = [];
   photoList.innerHTML = "";
 
   files.forEach((file) => {
+    const url = URL.createObjectURL(file);
+    photoObjectURLs.push(url);
+
     const item = document.createElement("li");
-    item.textContent = `${file.name} (${formatFileSize(file.size)})`;
+
+    const thumb = document.createElement("img");
+    thumb.className = "thumb";
+    thumb.src = url;
+    thumb.alt = "";
+
+    const name = document.createElement("span");
+    name.className = "file-name";
+    name.textContent = file.name;
+
+    const size = document.createElement("span");
+    size.className = "file-size";
+    size.textContent = formatFileSize(file.size);
+
+    item.append(thumb, name, size);
     photoList.appendChild(item);
   });
 }
