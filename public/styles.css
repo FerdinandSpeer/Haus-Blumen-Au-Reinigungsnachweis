@@ -63,7 +63,7 @@ body::before {
   min-height: 100svh;
   display: grid;
   place-items: start center;
-  padding: 40px 16px 52px;
+  padding: calc(88px + 32px) 16px 52px;
 }
 
 /* ── Card ── */
@@ -82,19 +82,23 @@ body::before {
   to   { opacity: 1; transform: none; }
 }
 
-/* ── Card Header ── */
+/* ── App Header (fixed) ── */
 
-.card-header {
+.app-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 26px 32px;
+  padding: 18px 32px;
   background: var(--gradient-header);
-  position: relative;
-  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(17, 28, 22, 0.18);
 }
 
-.card-header::after {
+.app-header::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -113,8 +117,6 @@ body::before {
   border: 1px solid rgba(255, 255, 255, 0.22);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  position: relative;
-  z-index: 1;
 }
 
 .eyebrow {
@@ -124,19 +126,15 @@ body::before {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.09em;
-  position: relative;
-  z-index: 1;
 }
 
-.card-header h1 {
+.app-header h1 {
   margin: 0;
   font-size: 25px;
   font-weight: 800;
   color: #fff;
   line-height: 1.1;
   letter-spacing: -0.02em;
-  position: relative;
-  z-index: 1;
 }
 
 /* ── Card Body ── */
@@ -514,13 +512,16 @@ textarea {
 
 /* ── Language toggle ── */
 
+.app-header > * {
+  position: relative;
+  z-index: 1;
+}
+
 .lang-toggle {
   display: flex;
   gap: 4px;
   margin-left: auto;
   flex-shrink: 0;
-  position: relative;
-  z-index: 1;
 }
 
 .lang-btn {
@@ -560,29 +561,43 @@ textarea {
     background-position: 58% center;
   }
 
+  .app-header {
+    padding: 14px 20px;
+  }
+
+  .brand-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+  }
+
+  .app-header h1 {
+    font-size: 20px;
+  }
+
+  .eyebrow {
+    font-size: 10.5px;
+  }
+
+  .lang-btn {
+    padding: 4px 8px;
+    font-size: 11px;
+    border-radius: 7px;
+  }
+
   .container {
-    padding: 0;
+    padding: 70px 0 0;
     align-items: stretch;
   }
 
   .card {
     width: 100%;
-    min-height: 100svh;
+    min-height: calc(100svh - 70px);
     border-radius: 0;
     animation: none;
-  }
-
-  .card-header {
-    padding: 22px 20px;
-  }
-
-  .brand-mark {
-    width: 46px;
-    height: 46px;
-  }
-
-  .card-header h1 {
-    font-size: 22px;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
   }
 
   .card-body {
@@ -613,7 +628,11 @@ textarea {
 }
 
 @media (max-width: 400px) {
-  .card-header,
+  .app-header {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
   .card-body {
     padding-left: 16px;
     padding-right: 16px;
